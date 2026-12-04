@@ -954,7 +954,7 @@
 <style id="full-black-white-theme">
   /* Monochrome everywhere EXCEPT the hero terminal and the About section (so its red/green/blue dots and green text keep their colour). */
   header,
-  main > section:not(.hero):not(#about):not(#projects),
+  main > section:not(.hero):not(#about):not(#projects):not(#certifications),
   footer { filter: grayscale(1); }
 
   /* Neutral (non-bluish) background, since the page-wide grayscale filter is gone. */
@@ -1117,6 +1117,7 @@
         <nav class="nav-links">
           <a href="#about">About</a>
           <a href="#experience">Experience</a>
+          <a href="#certifications">Certifications</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
           <a href="#education">Education</a>
@@ -1385,6 +1386,28 @@
             </div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Certifications</h2>
+        </div>
+
+        <div class="cf-top">
+          <div class="cf-filters" id="cfFilters">
+            <button type="button" class="on" data-k="all">all</button>
+            <button type="button" data-k="cloud">cloud</button>
+            <button type="button" data-k="embedded">embedded</button>
+          </div>
+          <span class="cf-count" id="cfCount"></span>
+        </div>
+
+        <div class="cf-bus" aria-hidden="true"><span class="cf-pk"></span><span class="cf-pk b"></span></div>
+        <div class="cf-grid" id="cfGrid"></div>
+        <div id="cfViewer" aria-live="polite"></div>
       </div>
     </section>
 
@@ -2176,6 +2199,7 @@ if(window.ResizeObserver){const ro=new ResizeObserver(layout);ro.observe(grid);r
     home: 'cloud',
     about: 'capacitor',      // ESP32 / electronics
     experience: 'resistor',  // calibration
+    certifications: 'chip',
     skills: 'cloud',         // AWS / DevOps
     projects: 'chip',
     education: 'inductor',
@@ -2603,6 +2627,162 @@ stages.forEach((s,i)=>s.chips.forEach(c=>c.addEventListener('click',()=>{holdUnt
 addEventListener('resize',()=>layout());
 new ResizeObserver(()=>layout()).observe(panel);
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{ if(reduce){layout();setActive(-1);setText('SKILLS');} else run(); });
+})();
+</script>
+
+<style id="certifications-section">
+  #certifications { --cf-green:#4ade80; --cf-amber:#fbbf24; --cf-line:rgba(210,220,235,.36); --cf-mono:"JetBrains Mono",ui-monospace,monospace; }
+  #certifications .section-title { font-size:2.8rem; font-weight:800; text-align:center; letter-spacing:1px; margin-bottom:1.2rem; color:#fff; text-shadow:0 0 18px rgba(255,255,255,.16); }
+  .cf-top { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 14px; }
+  .cf-filters { display:flex; gap:8px; flex-wrap:wrap; }
+  .cf-filters button { font:500 .8rem var(--cf-mono); color:#e5e7eb; background:#090909; border:1px solid #777; border-radius:6px; padding:6px 14px; cursor:pointer; transition:.2s; }
+  .cf-filters button:hover { border-color:#fff; }
+  .cf-filters button.on { color:var(--cf-green); border-color:var(--cf-green); background:rgba(74,222,128,.1); }
+  .cf-count { font:.78rem var(--cf-mono); color:#9ca3af; }
+
+  .cf-bus { position:relative; height:14px; margin:0 0 6px; overflow:hidden; }
+  .cf-bus::before { content:""; position:absolute; left:0; right:0; top:6px; height:2px; background:var(--cf-line); }
+  .cf-pk { position:absolute; top:3px; width:18px; height:8px; border-radius:4px; background:var(--cf-green); animation:cf-run 3.2s linear infinite; }
+  .cf-pk.b { background:var(--cf-amber); animation-delay:-1.6s; }
+  @keyframes cf-run { 0%{left:-20px;opacity:0} 10%{opacity:1} 90%{opacity:1} 100%{left:100%;opacity:0} }
+
+  .cf-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; padding:8px 8px 0; }
+  .cf-card { position:relative; display:flex; flex-direction:column; padding:18px 20px 18px; background:#05070b; border:1px solid var(--cf-line); border-radius:10px; font-family:var(--cf-mono); box-shadow:0 10px 28px rgba(0,0,0,.38); transition:transform .2s, border-color .2s; }
+  .cf-card::after { content:""; position:absolute; left:50%; top:-9px; width:2px; height:9px; background:var(--cf-line); }
+  .cf-card:hover { transform:translateY(-3px); border-color:var(--cf-green); }
+  .cf-card.sel { border-color:var(--cf-green); box-shadow:0 0 0 1px var(--cf-green), 0 10px 28px rgba(0,0,0,.38); }
+  .cf-pins { position:absolute; top:14px; bottom:14px; width:7px; background:repeating-linear-gradient(#8b95a3 0 3px, transparent 3px 9px); opacity:.7; }
+  .cf-pins.l { left:-7px; } .cf-pins.r { right:-7px; }
+  .cf-notch { position:absolute; top:-1px; left:50%; width:18px; height:9px; margin-left:-9px; border:1px solid var(--cf-line); border-top:none; border-radius:0 0 9px 9px; background:#050505; }
+  .cf-id { display:flex; justify-content:space-between; align-items:center; font-size:.7rem; letter-spacing:.1em; color:#9ca3af; margin:8px 0 8px; }
+  .cf-led { width:9px; height:9px; border-radius:50%; background:var(--cf-green); animation:cf-ok 2.4s ease-in-out infinite; }
+  .cf-led.w { background:var(--cf-amber); animation:cf-blink 1s steps(2,jump-none) infinite; }
+  @keyframes cf-ok { 50% { opacity:.45; } }
+  @keyframes cf-blink { 50% { opacity:.2; } }
+  .cf-title { font:500 1rem/1.4 "Poppins",system-ui,sans-serif; color:#fff; margin:0 0 4px; }
+  .cf-issuer { font-size:.8rem; color:#9ca3af; margin:0 0 12px; }
+  .cf-bar { height:4px; border-radius:2px; background:rgba(255,255,255,.1); margin:0 0 7px; overflow:hidden; }
+  .cf-bar span { display:block; height:100%; background:var(--cf-green); }
+  .cf-bar.w span { background:var(--cf-amber); }
+  .cf-status { font-size:.76rem; color:#9ca3af; margin-bottom:14px; }
+  .cf-view { margin-top:auto; font:500 .8rem var(--cf-mono); color:var(--cf-green); background:rgba(74,222,128,.08); border:1px solid rgba(74,222,128,.55); border-radius:6px; padding:8px 12px; cursor:pointer; transition:.2s; }
+  .cf-view:hover { background:var(--cf-green); color:#04100a; }
+
+  .cf-viewer { margin-top:26px; background:#050805; border:1px solid rgba(74,222,128,.4); border-radius:12px; overflow:hidden; font-family:var(--cf-mono); font-size:.85rem; color:#bbf7d0; box-shadow:0 14px 36px rgba(0,0,0,.6); }
+  .cf-vh { display:flex; align-items:center; gap:7px; flex-wrap:wrap; padding:9px 14px; background:#0b110c; border-bottom:1px solid rgba(74,222,128,.22); }
+  .cf-vh i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .cf-vh .path { margin:0 auto 0 8px; font-size:.74rem; color:#86efac; }
+  .cf-vh button { font:500 .74rem var(--cf-mono); color:#e5e7eb; background:#0f1a12; border:1px solid rgba(74,222,128,.4); border-radius:5px; padding:4px 10px; cursor:pointer; }
+  .cf-vh button:hover { background:var(--cf-green); color:#04100a; }
+  .cf-vb { display:grid; gap:20px; padding:20px; align-items:center; }
+  .cf-vb.full { grid-template-columns:minmax(0,1fr); }
+  .cf-vb.mini { grid-template-columns:minmax(0,240px) minmax(0,1fr); }
+  .cf-frame { position:relative; width:100%; aspect-ratio:1.414; background:#fff; border:1px solid rgba(255,255,255,.2); border-radius:6px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .cf-vb.full .cf-frame { max-width:820px; margin:0 auto; }
+  .cf-frame img { width:100%; height:100%; object-fit:contain; display:block; background:#fff; }
+  .cf-frame.rv { animation:cf-rv .7s ease-out; }
+  .cf-frame.rv::after { content:""; position:absolute; left:0; right:0; height:3px; background:#22c55e; animation:cf-sc .7s ease-out; }
+  @keyframes cf-rv { from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0 0 0 0)} }
+  @keyframes cf-sc { from{top:0} to{top:100%} }
+  .cf-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:6% 8%; color:#1f2937; font-family:"Poppins",system-ui,sans-serif; }
+  .cf-ph::before { content:""; position:absolute; inset:8px; border:2px double #b8a15a; border-radius:3px; }
+  .cf-ph .h { font-size:.7rem; letter-spacing:.2em; color:#6b7280; margin-bottom:6px; }
+  .cf-ph .nm { font-size:clamp(.9rem,2.4vw,1.3rem); font-weight:500; margin:6px 0; }
+  .cf-ph .sm { font-size:.72rem; color:#6b7280; }
+  .cf-ph .hint { position:absolute; bottom:12px; font:.66rem var(--cf-mono); color:#9ca3af; }
+  .cf-vb.mini .cf-ph .h, .cf-vb.mini .cf-ph .sm, .cf-vb.mini .cf-ph .hint { font-size:.5rem; }
+  .cf-vb.mini .cf-ph .nm { font-size:.75rem; }
+  .cf-det { line-height:1.9; }
+  .cf-det .k { color:#86efac; }
+  .cf-vb.full .cf-det { text-align:center; }
+  @media (max-width:640px) { #certifications .section-title { font-size:2rem; } .cf-vb.mini { grid-template-columns:minmax(0,1fr); } }
+  @media (prefers-reduced-motion:reduce) { .cf-pk, .cf-led, .cf-frame.rv, .cf-frame.rv::after { animation:none; } .cf-card { transition:none; } }
+</style>
+
+<script>
+(() => {
+  /* ===== EDIT YOUR CERTIFICATES HERE =====
+     file: put the image in assets/certs/ (jpg, png or webp).
+     status: "earned" or "progress".  cat: "cloud" or "embedded".
+     These are placeholders until you confirm your real list. */
+  const CERTS = [
+    { id:'CERT-01', title:'AWS Cloud Practitioner',           issuer:'Amazon Web Services', cat:'cloud',    status:'progress', date:'Target 2027', progress:60,  file:'assets/certs/aws-cloud-practitioner.jpg' },
+    { id:'CERT-02', title:'Cloud Computing and Linux',        issuer:'Besant Technologies', cat:'cloud',    status:'earned',   date:'Jan 2026',    progress:100, file:'assets/certs/besant-cloud-linux.jpg' },
+    { id:'CERT-03', title:'Embedded Systems and IoT',         issuer:'Contriver',           cat:'embedded', status:'earned',   date:'Dec 2024',    progress:100, file:'assets/certs/contriver-iot.jpg' },
+    { id:'CERT-04', title:'EV Battery Design and Simulation', issuer:'Dassault Systèmes',   cat:'embedded', status:'earned',   date:'Jun 2023',    progress:100, file:'assets/certs/dassault-ev-battery.jpg' }
+  ];
+
+  const grid = document.getElementById('cfGrid'), viewer = document.getElementById('cfViewer'),
+        count = document.getElementById('cfCount'), filters = document.getElementById('cfFilters');
+  if (!grid) return;
+  let flt = 'all', sel = null, mode = 'full';
+
+  const el = (tag, cls, txt) => { const n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; };
+
+  function drawGrid() {
+    grid.innerHTML = '';
+    const list = CERTS.filter(c => flt === 'all' || c.cat === flt);
+    count.textContent = list.length + ' certificates · ' + list.filter(c => c.status === 'earned').length + ' earned';
+    list.forEach(c => {
+      const done = c.status === 'earned';
+      const card = el('article', 'cf-card' + (c === sel ? ' sel' : ''));
+      card.append(el('span', 'cf-pins l'), el('span', 'cf-pins r'), el('span', 'cf-notch'));
+      const id = el('div', 'cf-id'); id.append(el('span', null, c.id + ' · ' + c.cat.toUpperCase()), el('span', 'cf-led' + (done ? '' : ' w')));
+      const bar = el('div', 'cf-bar' + (done ? '' : ' w')), fill = el('span'); fill.style.width = c.progress + '%'; bar.append(fill);
+      const btn = el('button', 'cf-view', 'view full ↗'); btn.type = 'button';
+      btn.addEventListener('click', () => { sel = c; mode = 'full'; drawGrid(); drawViewer(true); });
+      card.append(id, el('h3', 'cf-title', c.title), el('p', 'cf-issuer', c.issuer), bar,
+                  el('div', 'cf-status', (done ? 'earned' : 'in progress') + ' · ' + c.date), btn);
+      grid.append(card);
+    });
+  }
+
+  function placeholder(c) {
+    const ph = el('div', 'cf-ph');
+    ph.append(el('div', 'h', 'CERTIFICATE'), el('div', 'sm', 'Shashikanth K.S'), el('div', 'nm', c.title),
+              el('div', 'sm', 'issued by ' + c.issuer),
+              el('div', 'hint', c.status === 'earned' ? 'add image: ' + c.file : 'not issued yet'));
+    return ph;
+  }
+
+  function drawViewer(animate) {
+    viewer.innerHTML = '';
+    if (!sel) return;
+    const box = el('div', 'cf-viewer'), head = el('div', 'cf-vh');
+    ['#ef4444', '#facc15', '#22c55e'].forEach(col => { const i = el('i'); i.style.background = col; head.append(i); });
+    head.append(el('span', 'path', '~/certs/' + sel.file.split('/').pop()));
+    const sb = el('button', null, mode === 'full' ? 'shrink' : 'enlarge'), cb = el('button', null, 'close');
+    sb.type = cb.type = 'button';
+    head.append(sb, cb);
+
+    const body = el('div', 'cf-vb ' + mode), frame = el('div', 'cf-frame' + (animate ? ' rv' : ''));
+    if (sel.status === 'earned') {
+      const img = new Image();
+      img.alt = sel.title + ' certificate';
+      img.onerror = () => { img.remove(); frame.append(placeholder(sel)); };
+      img.src = sel.file;
+      frame.append(img);
+    } else {
+      frame.append(placeholder(sel));
+    }
+    const det = el('div', 'cf-det');
+    [['title   ', sel.title], ['issuer  ', sel.issuer], ['status  ', (sel.status === 'earned' ? 'earned' : 'in progress') + ' · ' + sel.date], ['id      ', sel.id]]
+      .forEach(r => { const d = el('div'); d.append(el('span', 'k', r[0]), el('span', null, r[1])); det.append(d); });
+    body.append(frame, det); box.append(head, body); viewer.append(box);
+
+    sb.addEventListener('click', () => { mode = mode === 'full' ? 'mini' : 'full'; drawViewer(false); });
+    cb.addEventListener('click', closeViewer);
+    if (animate) viewer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function closeViewer() { sel = null; viewer.innerHTML = ''; drawGrid(); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel) closeViewer(); });
+
+  filters.addEventListener('click', e => {
+    const k = e.target.dataset && e.target.dataset.k; if (!k) return;
+    flt = k; filters.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === k)); drawGrid();
+  });
+  drawGrid();
 })();
 </script>
 </body>
