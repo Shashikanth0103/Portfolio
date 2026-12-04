@@ -25,7 +25,6 @@ I am currently developing my skills in Embedded Systems, IoT, AWS and Networking
 
 - HTML
 - CSS
-- JavaScript
 - Git and GitHub
 
 ## Featured Projects
