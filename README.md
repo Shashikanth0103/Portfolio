@@ -1,4 +1,4 @@
-# Shashikanth K.S. | Personal Portfolio
+# Shashikanth K.S. | Portfolio
 
 Welcome to my personal portfolio repository!
 
@@ -33,7 +33,7 @@ More project details and demonstrations will be added as development progresses.
 
 ## Live Portfolio
 
-[Visit My Portfolio](YOUR_LIVE_PORTFOLIO_URL)
+[Visit My Portfolio](https://shashikanth0103.github.io/Portfolio/)
 
 ## Connect With Me
 
