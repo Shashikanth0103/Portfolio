@@ -39,4 +39,3 @@ More project details and demonstrations will be added as development progresses.
 
 - GitHub: https://github.com/Shashikanth0103
 - LinkedIn: https://www.linkedin.com/in/shashikanth-ks
-- //
